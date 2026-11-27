@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-LKPD SPLDV Kelas 9 SMP | Tutor Tunas Prasetyo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Animasi Latar Belakang Floating Blobs (Hijau & Biru) */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(22px, -26px) scale(1.06);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(-26px, 22px) scale(1.08);
+      }
+    }
+
+    .blob-emerald {
+      animation: floatSlow 10s ease-in-out infinite;
+    }
+
+    .blob-blue {
+      animation: floatReverse 12s ease-in-out infinite;
+    }
+
+    /* Animasi Stiker & Emoji Gerak */
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes emojiWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.08); }
+      75% { transform: rotate(10deg) scale(1.08); }
+    }
+
+    @keyframes emojiPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .animate-sticker {
+      animation: stickerFloat 3.6s ease-in-out infinite;
+    }
+
+    .animate-wiggle {
+      display: inline-block;
+      animation: emojiWiggle 2.8s ease-in-out infinite;
+    }
+
+    .animate-emoji-pulse {
+      display: inline-block;
+      animation: emojiPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Animasi Transisi Halaman Halus */
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-page {
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Micro-animation untuk tombol interaktif */
+    .btn-aesthetic {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-aesthetic:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-aesthetic:active:not(:disabled) {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Glassmorphism lembut */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* ===================================================================== */
+    /* ANIMASI 3D FLIP CARD (TAHAP 5 & TAHAP 6)                              */
+    /* ===================================================================== */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+
+    .flip-card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.34, 1.36, 0.64, 1);
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animasi Transisi Flip Antar Slide Soal Evaluasi */
+    @keyframes quizSlideFlipNext {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-65deg) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) scale(1);
+      }
+    }
+
+    @keyframes quizSlideFlipPrev {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(65deg) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) scale(1);
+      }
+    }
+
+    .animate-quiz-flip-next {
+      animation: quizSlideFlipNext 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-quiz-flip-prev {
+      animation: quizSlideFlipPrev 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar untuk menu navigasi */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pengaturan Cetak PDF */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      #printAllReport {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50/70 to-sky-100/80 text-slate-800 relative selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- DEKORASI LATAR BELAKANG ESTETIS (HIJAU & BIRU GLOW + ANIMASI SPLDV) -->
+  <div class="no-print fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="blob-emerald absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-300/35 blur-3xl"></div>
+    <div class="blob-blue absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-sky-300/35 blur-3xl"></div>
+    <div class="blob-emerald absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-blue-200/35 blur-3xl"></div>
+    <canvas id="bgMathCanvas" class="w-full h-full opacity-80"></canvas>
+  </div>
+
+  <!-- NOTIFIKASI TOAST KUSTOM -->
+  <div id="toastBox" class="no-print hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3 animate-page">
+    <span id="toastIcon" class="text-xl">✨</span>
+    <p id="toastMessage" class="text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- MODAL KONFIRMASI PENGIRIMAN KUIS -->
+  <div id="confirmModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sky-100 animate-page">
+      <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4">
+        📝
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-2">Konfirmasi Selesai Evaluasi</h3>
+      <p id="confirmText" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="btn-aesthetic px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+          Periksa Lagi
+        </button>
+        <button onclick="forceSubmitQuiz()" class="btn-aesthetic px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-semibold text-sm shadow-md">
+          Ya, Lihat Skor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER UTAMA -->
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+
+    <!-- TOP BAR & NAVIGASI CEPAT (MUNCUL SETELAH HALAMAN PERKENALAN) -->
+    <header id="topHeader" class="no-print hidden mb-5">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm border border-white/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+            TP
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">e-LKPD SPLDV Kelas 9 SMP</h1>
+            <p class="text-xs text-slate-500">Tutor: <span class="font-semibold text-emerald-700">Tunas Prasetyo</span> • Siswa: <span id="headerStudentLabel" class="font-semibold text-blue-600">-</span></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Sheets Aktif
+          </span>
+          <button onclick="goToPage(0)" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition">
+            Profil & Identitas
+          </button>
+        </div>
+      </div>
+
+      <!-- STEPPER NAVIGATION (HALAMAN 1 - 7) -->
+      <nav class="glass-card rounded-2xl p-2 shadow-sm border border-white/80 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 min-w-max">
+          <button onclick="goToPage(1)" data-nav="1" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>1. Panduan</span>
+          </button>
+          <button onclick="goToPage(2)" data-nav="2" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>2. Tujuan</span>
+          </button>
+          <button onclick="goToPage(3)" data-nav="3" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>3. Apersepsi</span>
+          </button>
+          <button onclick="goToPage(4)" data-nav="4" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>4. Eksplorasi Konsep</span>
+          </button>
+          <button onclick="goToPage(5)" data-nav="5" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>5. Masalah & Metode</span>
+          </button>
+          <button onclick="goToPage(6)" data-nav="6" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>6. Evaluasi</span>
+          </button>
+          <button onclick="goToPage(7)" data-nav="7" class="step-pill px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+            <span>7. Refleksi & Kirim</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 0: PERKENALAN TUTOR (TUNAS PRASETYO) & IDENTITAS SISWA          -->
+    <!-- ======================================================================= -->
+    <section id="page-0" class="page-section animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-white relative overflow-hidden">
+        <!-- Aksen Garis Atas Hijau-Biru -->
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-500 via-teal-400 to-blue-600"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Kolom Kiri: Profil Tutor Tunas Prasetyo -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-100 to-sky-100 text-slate-800 text-xs font-bold mb-4 border border-white animate-sticker shadow-2xs">
+              <span class="animate-emoji-pulse">📘</span>
+              <span>e-LKPD INTERAKTIF • MATEMATIKA KELAS 9 SMP</span>
+              <span class="animate-emoji-pulse">🌿</span>
+            </div>
+
+            <!-- Kartu Profil Tutor Estetis -->
+            <div class="flex flex-col sm:flex-row lg:flex-col items-center lg:items-start gap-4 mb-5">
+              <div class="relative group animate-sticker">
+                <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-emerald-500 to-blue-600 p-1 shadow-lg">
+                  <div class="w-full h-full bg-white rounded-[20px] flex flex-col items-center justify-center relative overflow-hidden">
+                    <!-- Otomatis memuat tutor.jpg jika tersedia di folder proyek, fallback ke ilustrasi SVG -->
+                    <img id="tutorAvatarImg" src="tutor.jpg" alt="Tutor Tunas Prasetyo"
+                      class="w-full h-full object-cover"
+                      onerror="this.style.display='none'; document.getElementById('tutorFallbackSvg').classList.remove('hidden');" />
+                    <svg id="tutorFallbackSvg" class="hidden w-16 h-16 text-emerald-600" viewBox="0 0 64 64" fill="none">
+                      <circle cx="32" cy="22" r="12" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="2.5"/>
+                      <path d="M12 54C12 42.9543 20.9543 34 32 34C43.0457 34 52 42.9543 52 54" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="28" cy="21" r="1.5" fill="#065f46"/>
+                      <circle cx="36" cy="21" r="1.5" fill="#065f46"/>
+                      <path d="M28 26C29.5 27.5 34.5 27.5 36 26" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <span class="absolute -bottom-2 -right-2 bg-blue-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow flex items-center gap-1">
+                  <span>👨‍🏫</span> TUTOR
+                </span>
+              </div>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Selamat Datang, Sobat Matematika! <span class="animate-wiggle">✨</span></p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
+                  Tunas Prasetyo
+                </h1>
+                <p class="text-sm font-semibold text-emerald-700">Tutor Matematika Kelas 9 SMP</p>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-50/90 to-sky-50/90 border border-emerald-100 rounded-2xl p-4 sm:p-5 text-sm text-slate-700 leading-relaxed mb-4">
+              "Halo! Saya <strong>Tunas Prasetyo</strong> yang akan mendampingi belajarmu hari ini. Pada e-LKPD interaktif ini, kita akan mengeksplorasi <strong>Sistem Persamaan Linear Dua Variabel (SPLDV)</strong> secara bertahap—mulai dari masalah sehari-hari, simulasi grafik, latihan soal, hingga refleksi belajar."
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-slate-600">
+              <span class="px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 font-semibold">📐 7 Tahap Belajar Terstruktur</span>
+              <span class="px-3 py-1 rounded-full bg-sky-100/80 text-sky-800 font-semibold">📊 Terhubung Google Sheets</span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Form Identitas Siswa & Sinkronisasi Data Siswa -->
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-md border border-sky-100">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Identitas Peserta Didik</h2>
+                <button type="button" id="fetchStudentsBtn" onclick="fetchStudentsFromSheets()"
+                  class="btn-aesthetic px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-1.5">
+                  <span class="animate-wiggle">🔄</span>
+                  <span>Muat Data Siswa dari Sheets</span>
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mb-4">
+                Pilih namamu dari daftar Spreadsheet atau ketik langsung di kolom bawah ini.
+              </p>
+
+              <!-- Dropdown Pilihan Siswa dari Google Sheets -->
+              <div id="studentDropdownWrapper" class="hidden mb-4 p-3 rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 animate-page">
+                <label for="studentSelectDropdown" class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1">
+                  Pilih Nama dari Database Sheets:
+                </label>
+                <select id="studentSelectDropdown" onchange="applySelectedStudent()"
+                  class="w-full px-3 py-2 rounded-lg border border-emerald-200 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">-- Pilih Siswa --</option>
+                </select>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <label for="inputNama" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Nama Lengkap Siswa <span class="text-blue-600">*</span>
+                  </label>
+                  <input type="text" id="inputNama" placeholder="Contoh: Nabila Azzahra"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm transition" />
+                </div>
+
+                <div>
+                  <label for="inputKelas" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Kelas <span class="text-blue-600">*</span>
+                  </label>
+                  <input type="text" id="inputKelas" placeholder="Contoh: 9A / IX-B"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm transition" />
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs text-emerald-900 font-medium">
+                    <span class="text-base animate-emoji-pulse">📊</span>
+                    <span id="sheetsConnectionLabel">Endpoint Google Sheets terhubung otomatis</span>
+                  </div>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white shrink-0">AKTIF</span>
+                </div>
+
+                <button onclick="startLearning()"
+                  class="btn-aesthetic w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 hover:from-emerald-600 hover:to-blue-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-500/20 flex items-center justify-center gap-2">
+                  <span>Mulai Belajar e-LKPD</span>
+                  <span>🚀</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 1: PANDUAN e-LKPD                                              -->
+    <!-- ======================================================================= -->
+    <section id="page-1" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              1
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tahap Pertama</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Panduan Penggunaan e-LKPD</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-100 to-sky-100 border border-white text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-wiggle">🧭</span>
+            <span>Peta Belajar SPLDV</span>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
+          Ikuti langkah-langkah berikut agar kegiatan belajarmu bersama Tutor <strong>Tunas Prasetyo</strong> berjalan lancar dan seluruh hasil belajarmu tercatat dengan baik:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200/80 shadow-xs hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold mb-3">
+              🎯
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">1. Pahami Tujuan & Apersepsi</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Bacalah tujuan pembelajaran dengan saksama, lalu jawab pertanyaan pemantik pada halaman Apersepsi berdasarkan pengalamanmu sehari-hari.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-50 to-white border border-sky-200/80 shadow-xs hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-bold mb-3">
+              📈
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">2. Eksplorasi Konsep & Simulasi</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Pelajari bentuk umum SPLDV dan geser slider pada simulasi grafik interaktif untuk melihat bagaimana titik potong garis hijau dan biru terbentuk.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-50 to-white border border-sky-200/80 shadow-xs hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-bold mb-3">
+              🧩
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">3. Pahami Langkah Metode SPLDV</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Bandingkan penyelesaian suatu masalah kontekstual menggunakan metode Grafik, Eliminasi, Substitusi, maupun Gabungan pada halaman 5.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-white border border-emerald-200/80 shadow-xs hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold mb-3">
+              🚀
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1">4. Kerjakan Evaluasi & Kirim Data</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Selesaikan 10 soal evaluasi mandiri, isi refleksi belajar di halaman akhir, lalu klik tombol kirim agar nilai otomatis masuk ke Google Sheets guru.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
+          <span class="text-lg">💡</span>
+          <div>
+            <strong>Tips Belajar:</strong> Siapkan kertas coretan dan alat tulis di sampingmu untuk menghitung langkah-langkah aljabar sebelum memilih jawaban pada tahap Evaluasi!
+          </div>
+        </div>
+
+        <!-- Navigasi Bawah -->
+        <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200/80">
+          <button onclick="goToPage(0)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Halaman Perkenalan
+          </button>
+          <button onclick="goToPage(2)" class="btn-aesthetic px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-sm shadow-md">
+            Selanjutnya: Tujuan Pembelajaran →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 2: TUJUAN PEMBELAJARAN                                          -->
+    <!-- ======================================================================= -->
+    <section id="page-2" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              2
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tahap Kedua</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Tujuan Pembelajaran</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-sky-100/90 border border-sky-200 text-xs font-bold text-blue-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-emoji-pulse">🎯</span>
+            <span>Target Kompetensi</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-blue-600 text-white mb-6 shadow-md">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-100 mb-1">Capaian Pembelajaran (Fase D - Kelas 9 SMP)</div>
+          <p class="text-sm sm:text-base font-medium leading-relaxed">
+            Peserta didik mampu memodelkan masalah kontekstual ke dalam Sistem Persamaan Linear Dua Variabel (SPLDV) serta menentukan himpunan penyelesaiannya menggunakan berbagai metode secara tepat dan bernalar kritis.
+          </p>
+        </div>
+
+        <h3 class="text-base font-extrabold text-slate-800 mb-3">Setelah mempelajari e-LKPD ini, kamu diharapkan mampu:</h3>
+        <div class="space-y-3 mb-6">
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-emerald-100 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Mengidentifikasi bentuk umum SPLDV</strong> serta membedakan koefisien, variabel, dan konstanta dari dua persamaan linear dua variabel.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-sky-100 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Memodelkan permasalahan sehari-hari</strong> (seperti transaksi jual beli, ukuran bangun datar, maupun perbandingan umur) ke dalam model matematika SPLDV.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-emerald-100 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Menentukan penyelesaian SPLDV</strong> menggunakan metode <em>Grafik, Substitusi, Eliminasi,</em> dan <em>Gabungan (Eliminasi–Substitusi)</em> secara sistematis.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white border border-sky-100 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>Menafsirkan makna penyelesaian SPLDV</strong> untuk menjawab pertanyaan pada soal cerita kontekstual secara logis.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200/80">
+          <button onclick="goToPage(1)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Sebelumnya
+          </button>
+          <button onclick="goToPage(3)" class="btn-aesthetic px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-sm shadow-md">
+            Selanjutnya: Apersepsi →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 3: APERSEPSI (PEMANTIK KONTEKSTUAL + INPUT JAWABAN SISWA)       -->
+    <!-- ======================================================================= -->
+    <section id="page-3" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              3
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tahap Ketiga</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Apersepsi: Misteri Alat Tulis & Kantin</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-emerald-100/90 border border-emerald-200 text-xs font-bold text-emerald-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-wiggle">💡</span>
+            <span>Pemanasan Logika</span>
+          </div>
+        </div>
+
+        <!-- Ilustrasi Cerita Koperasi Sekolah -->
+        <div class="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-emerald-50 border border-sky-200 p-5 sm:p-6 mb-6">
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <div class="w-20 h-20 rounded-2xl bg-white shadow-sm border border-sky-100 flex items-center justify-center text-4xl shrink-0">
+              📓✏️
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-blue-700 text-xs font-bold mb-1.5">
+                Situasi Sehari-hari
+              </span>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Saat jam istirahat di koperasi sekolah, <strong>Sinta</strong> membeli <strong>2 buku tulis dan 1 pulpen</strong> dengan total harga <strong>Rp11.000</strong>. Di kasir yang sama, <strong>Bima</strong> membeli <strong>1 buku tulis dan 1 pulpen</strong> seharga <strong>Rp7.000</strong>. Sayangnya, label harga di rak koperasi sedang terlepas!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pertanyaan Pemantik & Input Siswa -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-200 shadow-xs mb-4">
+          <label for="apersepsiAnswer" class="block text-sm sm:text-base font-bold text-slate-900 mb-2">
+            🤔 Menurut perkiraan dan logikamu, berapakah harga 1 buku tulis dan harga 1 pulpen? Jelaskan secara singkat caramu menebaknya!
+          </label>
+          <p class="text-xs text-slate-500 mb-3">
+            *Jawabanmu akan otomatis tersimpan dan ikut terkirim ke Google Sheets Tutor Tunas Prasetyo pada tahap akhir.
+          </p>
+          <textarea id="apersepsiAnswer" rows="4" oninput="saveApersepsiLive()"
+            placeholder="Tuliskan pendapatmu di sini... (Contoh: Selisih belanjaan Sinta dan Bima adalah 1 buku tulis seharga Rp4.000, sehingga harga 1 pulpen...)"
+            class="w-full p-4 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm transition"></textarea>
+          <div class="flex justify-between items-center mt-2">
+            <span id="apersepsiSavedStatus" class="text-xs font-semibold text-emerald-600"></span>
+            <button onclick="toggleHintApersepsi()" class="text-xs font-bold text-blue-600 hover:text-blue-700 underline">
+              Lihat Petunjuk dari Tutor
+            </button>
+          </div>
+          <div id="hintApersepsiBox" class="hidden mt-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-blue-950">
+            <strong>Petunjuk Tutor Tunas Prasetyo:</strong> Bandingkan belanjaan Sinta (2 buku + 1 pulpen = Rp11.000) dengan belanjaan Bima (1 buku + 1 pulpen = Rp7.000). Benda apa yang berbeda jumlahnya, dan berapa selisih harganya?
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200/80">
+          <button onclick="goToPage(2)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Sebelumnya
+          </button>
+          <button onclick="goToPage(4)" class="btn-aesthetic px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-sm shadow-md">
+            Selanjutnya: Eksplorasi Konsep →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 4: EKSPLORASI KONSEP + SIMULASI GRAFIK INTERAKTIF               -->
+    <!-- ======================================================================= -->
+    <section id="page-4" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              4
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tahap Keempat</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Eksplorasi Konsep & Simulasi Grafik</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-100 to-sky-100 border border-white text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-wiggle">📐</span>
+            <span>Lab Grafik SPLDV</span>
+          </div>
+        </div>
+
+        <!-- Penjelasan Bentuk Umum -->
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+          <strong>Sistem Persamaan Linear Dua Variabel (SPLDV)</strong> adalah kesatuan dari dua persamaan linear yang masing-masing memiliki dua variabel (biasanya <code class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">x</code> dan <code class="bg-sky-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">y</code>) berpangkat satu.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+          <div class="md:col-span-5 bg-gradient-to-br from-emerald-600 to-blue-700 text-white p-5 rounded-2xl shadow-sm flex flex-col justify-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-200 mb-2">Bentuk Umum SPLDV</span>
+            <div class="font-mono text-base sm:text-lg font-bold space-y-1">
+              <div>a₁x + b₁y = c₁</div>
+              <div>a₂x + b₂y = c₂</div>
+            </div>
+            <p class="text-xs text-sky-100 mt-3">
+              a₁, a₂, b₁, b₂ = koefisien<br>
+              x, y = variabel; c₁, c₂ = konstanta
+            </p>
+          </div>
+
+          <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+              <div class="font-bold text-emerald-900 text-sm mb-1">1. Metode Grafik</div>
+              <p class="text-xs text-slate-600">Mencari koordinat titik potong <code class="font-bold">(x, y)</code> dari dua garis lurus pada bidang Kartesius.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200">
+              <div class="font-bold text-blue-900 text-sm mb-1">2. Metode Substitusi</div>
+              <p class="text-xs text-slate-600">Mengganti salah satu variabel dari persamaan pertama ke dalam persamaan kedua.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200">
+              <div class="font-bold text-blue-900 text-sm mb-1">3. Metode Eliminasi</div>
+              <p class="text-xs text-slate-600">Menghilangkan salah satu variabel dengan menyamakan koefisien lalu menjumlah/mengurangkan.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200">
+              <div class="font-bold text-emerald-900 text-sm mb-1">4. Metode Gabungan</div>
+              <p class="text-xs text-slate-600">Menggunakan eliminasi untuk variabel pertama, lalu substitusi untuk variabel kedua.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULASI GRAFIK INTERAKTIF -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-sky-200 shadow-xs">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Laboratorium Grafik SPLDV Interaktif</h3>
+              <p class="text-xs text-slate-500">Geser koefisien garis Hijau dan garis Biru untuk mengamati titik potong penyelesaian secara real-time.</p>
+            </div>
+            <button onclick="resetGraphSliders()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              ↻ Reset Grafik
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <!-- Kontrol Garis 1 (Hijau Emerald) -->
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-extrabold text-emerald-800 uppercase">Garis 1 (Hijau)</span>
+                <span id="eq1Text" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-200">1x + (1)y = 6</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <div class="flex justify-between font-semibold text-slate-700"><span>Koefisien a₁</span><span id="val_a1" class="text-emerald-700">1</span></div>
+                  <input type="range" id="a1" min="-5" max="5" value="1" oninput="updateGraph()" class="w-full accent-emerald-600 cursor-pointer">
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold text-slate-700"><span>Koefisien b₁</span><span id="val_b1" class="text-emerald-700">1</span></div>
+                  <input type="range" id="b1" min="-5" max="5" value="1" oninput="updateGraph()" class="w-full accent-emerald-600 cursor-pointer">
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold text-slate-700"><span>Konstanta c₁</span><span id="val_c1" class="text-emerald-700">6</span></div>
+                  <input type="range" id="c1" min="-10" max="10" value="6" oninput="updateGraph()" class="w-full accent-emerald-600 cursor-pointer">
+                </div>
+              </div>
+            </div>
+
+            <!-- Kontrol Garis 2 (Biru Royal) -->
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-extrabold text-blue-800 uppercase">Garis 2 (Biru)</span>
+                <span id="eq2Text" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-white text-blue-800 border border-sky-200">1x + (-1)y = 2</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <div class="flex justify-between font-semibold text-slate-700"><span>Koefisien a₂</span><span id="val_a2" class="text-blue-700">1</span></div>
+                  <input type="range" id="a2" min="-5" max="5" value="1" oninput="updateGraph()" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold text-slate-700"><span>Koefisien b₂</span><span id="val_b2" class="text-blue-700">-1</span></div>
+                  <input type="range" id="b2" min="-5" max="5" value="-1" oninput="updateGraph()" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+                <div>
+                  <div class="flex justify-between font-semibold text-slate-700"><span>Konstanta c₂</span><span id="val_c2" class="text-blue-700">2</span></div>
+                  <input type="range" id="c2" min="-10" max="10" value="2" oninput="updateGraph()" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="canvasWrapper" class="w-full max-w-lg mx-auto aspect-[4/3] bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-inner">
+            <canvas id="spldvCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div id="intersectionResult" class="mt-4 p-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 text-slate-800 font-bold text-center text-xs sm:text-sm">
+            Titik Potong (Himpunan Penyelesaian): (4.00, 2.00)
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200/80">
+          <button onclick="goToPage(3)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Sebelumnya
+          </button>
+          <button onclick="goToPage(5)" class="btn-aesthetic px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-sm shadow-md">
+            Selanjutnya: Masalah & Metode →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 5: MASALAH DAN PENYELESAIAN MENGGUNAKAN METODE SPLDV            -->
+    <!-- ======================================================================= -->
+    <section id="page-5" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              5
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tahap Kelima</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Masalah & Penyelesaian Metode SPLDV</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-sky-100 border border-sky-200 text-xs font-bold text-blue-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-emoji-pulse">🧮</span>
+            <span>4 Metode Penyelesaian</span>
+          </div>
+        </div>
+
+        <!-- Studi Kasus Kontekstual -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-sky-50 border border-sky-200 mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-extrabold mb-2 shadow-2xs">
+            STUDI KASUS: PAKET PERLENGKAPAN SEKOLAH
+          </span>
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed mb-3">
+            Sebuah toko alat tulis menjual paket buku catatan (<em>x</em>) dan tempat pensil biru (<em>y</em>).
+            <br>• <strong>Paket A:</strong> 2 buku catatan dan 3 tempat pensil dijual seharga <strong>Rp130.000</strong>.
+            <br>• <strong>Paket B:</strong> 3 buku catatan dan 1 tempat pensil dijual seharga <strong>Rp90.000</strong>.
+            <br>Tentukan harga satuan buku catatan (<em>x</em>) dan tempat pensil (<em>y</em>) menggunakan keempat metode penyelesaian SPLDV!
+          </p>
+          <div class="font-mono text-xs sm:text-sm bg-white/90 p-3.5 rounded-xl border border-emerald-200 text-slate-800">
+            <strong>Model Matematika:</strong><br>
+            Persamaan (1): 2x + 3y = 130.000<br>
+            Persamaan (2): 3x +  y =  90.000
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <p class="text-xs sm:text-sm font-bold text-slate-700 flex items-center gap-1.5">
+            <span class="animate-wiggle">🃏</span>
+            <span>Klik tombol pada setiap kartu metode di bawah untuk membalik (3D Flip) dan melihat langkah penyelesaiannya:</span>
+          </p>
+        </div>
+
+        <!-- GRID 4 KARTU 3D FLIP INTERAKTIF (METODE GRAFIK, ELIMINASI, SUBSTITUSI, GABUNGAN) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+
+          <!-- KARTU FLIP 1: METODE GRAFIK -->
+          <div id="methodFlipCard-grafik" class="flip-card flip-perspective">
+            <div class="flip-card-inner">
+              <!-- Sisi Depan -->
+              <div class="flip-face rounded-2xl p-5 bg-gradient-to-br from-emerald-50 via-white to-sky-50 border-2 border-emerald-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Metode 1</span>
+                    <span class="text-2xl animate-emoji-pulse">📈</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Metode Grafik</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                    Menentukan titik potong sumbu-X dan sumbu-Y dari masing-masing persamaan, lalu menggambar kedua garis pada koordinat Kartesius hingga bertemu di titik potong <code class="font-bold text-emerald-700">(x, y)</code>.
+                  </p>
+                  <div class="p-3 rounded-xl bg-white/90 border border-emerald-100 text-xs text-slate-700 font-mono mb-4">
+                    Cocok untuk memvisualisasikan posisi dua garis secara geometris.
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-grafik')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2">
+                  <span>Balik Kartu untuk Lihat Langkah Penyelesaian ↻</span>
+                </button>
+              </div>
+
+              <!-- Sisi Belakang -->
+              <div class="flip-face flip-back rounded-2xl p-5 bg-slate-900 text-slate-100 border-2 border-emerald-400 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700">
+                    <span class="text-xs font-extrabold text-emerald-400 uppercase">Langkah Metode Grafik</span>
+                    <span class="text-xs font-mono text-sky-300">HP: (20.000, 30.000)</span>
+                  </div>
+                  <div class="font-mono text-[11px] sm:text-xs leading-relaxed space-y-2 mb-4">
+                    <div>
+                      <span class="text-emerald-400 font-bold">1) Garis 2x + 3y = 130.000:</span><br>
+                      • x = 0 → y = 43.333 → (0, 43.333)<br>
+                      • y = 0 → x = 65.000 → (65.000, 0)
+                    </div>
+                    <div>
+                      <span class="text-sky-400 font-bold">2) Garis 3x + y = 90.000:</span><br>
+                      • x = 0 → y = 90.000 → (0, 90.000)<br>
+                      • y = 0 → x = 30.000 → (30.000, 0)
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-800 text-amber-300 font-bold">
+                      3) Kedua garis berpotongan tepat di titik (20.000, 30.000).
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-grafik')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                  <span>Balik Kembali ↺</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU FLIP 2: METODE ELIMINASI -->
+          <div id="methodFlipCard-eliminasi" class="flip-card flip-perspective">
+            <div class="flip-card-inner">
+              <!-- Sisi Depan -->
+              <div class="flip-face rounded-2xl p-5 bg-gradient-to-br from-sky-50 via-white to-emerald-50 border-2 border-sky-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">Metode 2</span>
+                    <span class="text-2xl animate-wiggle">⚖️</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Metode Eliminasi</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                    Menghilangkan salah satu variabel (<code class="font-bold text-blue-700">x</code> atau <code class="font-bold text-emerald-700">y</code>) secara bergantian dengan menyamakan koefisiennya terlebih dahulu.
+                  </p>
+                  <div class="p-3 rounded-xl bg-white/90 border border-sky-100 text-xs text-slate-700 font-mono mb-4">
+                    Sangat rapi ketika koefisien kedua persamaan mudah disamakan.
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-eliminasi')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2">
+                  <span>Balik Kartu untuk Lihat Langkah Penyelesaian ↻</span>
+                </button>
+              </div>
+
+              <!-- Sisi Belakang -->
+              <div class="flip-face flip-back rounded-2xl p-5 bg-slate-900 text-slate-100 border-2 border-sky-400 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700">
+                    <span class="text-xs font-extrabold text-sky-400 uppercase">Langkah Metode Eliminasi</span>
+                    <span class="text-xs font-mono text-emerald-300">x = 20.000, y = 30.000</span>
+                  </div>
+                  <div class="font-mono text-[11px] sm:text-xs leading-relaxed space-y-2 mb-4">
+                    <div>
+                      <span class="text-emerald-400 font-bold">1) Eliminasi y (kali 1 & kali 3):</span><br>
+                      2x + 3y = 130.000<br>
+                      9x + 3y = 270.000  (−)<br>
+                      ──────────────────────<br>
+                      -7x = -140.000 → <strong>x = 20.000</strong>
+                    </div>
+                    <div>
+                      <span class="text-sky-400 font-bold">2) Eliminasi x (kali 3 & kali 2):</span><br>
+                      6x + 9y = 390.000<br>
+                      6x + 2y = 180.000  (−)<br>
+                      ──────────────────────<br>
+                      7y = 210.000 → <strong>y = 30.000</strong>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-eliminasi')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                  <span>Balik Kembali ↺</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU FLIP 3: METODE SUBSTITUSI -->
+          <div id="methodFlipCard-substitusi" class="flip-card flip-perspective">
+            <div class="flip-card-inner">
+              <!-- Sisi Depan -->
+              <div class="flip-face rounded-2xl p-5 bg-gradient-to-br from-sky-50 via-white to-emerald-50 border-2 border-sky-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">Metode 3</span>
+                    <span class="text-2xl animate-emoji-pulse">🔄</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Metode Substitusi</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                    Mengubah salah satu persamaan menjadi bentuk eksplisit (<code class="font-bold text-blue-700">y = ...</code>), lalu menggantikannya ke dalam persamaan lainnya.
+                  </p>
+                  <div class="p-3 rounded-xl bg-white/90 border border-sky-100 text-xs text-slate-700 font-mono mb-4">
+                    Efektif saat ada variabel berkoefisien 1 (seperti 3x + y = 90.000).
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-substitusi')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2">
+                  <span>Balik Kartu untuk Lihat Langkah Penyelesaian ↻</span>
+                </button>
+              </div>
+
+              <!-- Sisi Belakang -->
+              <div class="flip-face flip-back rounded-2xl p-5 bg-slate-900 text-slate-100 border-2 border-sky-400 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700">
+                    <span class="text-xs font-extrabold text-sky-400 uppercase">Langkah Metode Substitusi</span>
+                    <span class="text-xs font-mono text-emerald-300">x = 20.000, y = 30.000</span>
+                  </div>
+                  <div class="font-mono text-[11px] sm:text-xs leading-relaxed space-y-2 mb-4">
+                    <div>
+                      <span class="text-sky-400 font-bold">1) Nyatakan y dari Pers. (2):</span><br>
+                      3x + y = 90.000 → <strong>y = 90.000 - 3x</strong>
+                    </div>
+                    <div>
+                      <span class="text-emerald-400 font-bold">2) Substitusi ke Pers. (1):</span><br>
+                      2x + 3(90.000 - 3x) = 130.000<br>
+                      2x + 270.000 - 9x = 130.000<br>
+                      -7x = -140.000 → <strong>x = 20.000</strong>
+                    </div>
+                    <div class="text-amber-300">
+                      3) y = 90.000 - 3(20.000) = <strong>30.000</strong>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-substitusi')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                  <span>Balik Kembali ↺</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU FLIP 4: METODE GABUNGAN -->
+          <div id="methodFlipCard-gabungan" class="flip-card flip-perspective">
+            <div class="flip-card-inner">
+              <!-- Sisi Depan -->
+              <div class="flip-face rounded-2xl p-5 bg-gradient-to-br from-emerald-50 via-white to-sky-50 border-2 border-emerald-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Metode 4 (Favorit)</span>
+                    <span class="text-2xl animate-wiggle">⚡</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Metode Gabungan</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                    Mengombinasikan <strong>Eliminasi</strong> untuk memperoleh nilai variabel pertama secara cepat, lalu <strong>Substitusi</strong> untuk mendapatkan variabel kedua.
+                  </p>
+                  <div class="p-3 rounded-xl bg-white/90 border border-emerald-100 text-xs text-slate-700 font-mono mb-4">
+                    Metode paling praktis dan sering digunakan saat ujian SMP.
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-gabungan')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-xs sm:text-sm shadow-xs flex items-center justify-center gap-2">
+                  <span>Balik Kartu untuk Lihat Langkah Penyelesaian ↻</span>
+                </button>
+              </div>
+
+              <!-- Sisi Belakang -->
+              <div class="flip-face flip-back rounded-2xl p-5 bg-slate-900 text-slate-100 border-2 border-emerald-400 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2 pb-2 border-b border-slate-700">
+                    <span class="text-xs font-extrabold text-emerald-400 uppercase">Langkah Metode Gabungan</span>
+                    <span class="text-xs font-mono text-sky-300">HP: {(20.000, 30.000)}</span>
+                  </div>
+                  <div class="font-mono text-[11px] sm:text-xs leading-relaxed space-y-2 mb-4">
+                    <div>
+                      <span class="text-emerald-400 font-bold">1) Tahap Eliminasi y:</span><br>
+                      2x + 3y = 130.000<br>
+                      9x + 3y = 270.000  (−)<br>
+                      -7x = -140.000 → <strong>x = 20.000</strong>
+                    </div>
+                    <div>
+                      <span class="text-sky-400 font-bold">2) Tahap Substitusi ke Pers. (2):</span><br>
+                      3(20.000) + y = 90.000<br>
+                      60.000 + y = 90.000 → <strong>y = 30.000</strong>
+                    </div>
+                    <div class="p-2 rounded-lg bg-slate-800 text-amber-300 font-bold">
+                      Buku = Rp20.000 | Tempat Pensil = Rp30.000
+                    </div>
+                  </div>
+                </div>
+                <button type="button" onclick="toggleFlipCard('methodFlipCard-gabungan')"
+                  class="btn-aesthetic w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+                  <span>Balik Kembali ↺</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LATIHAN TERBIMBING DENGAN KARTU FLIP KUNCI JAWABAN & PEMBAHASAN -->
+        <div id="guidedPracticeFlipCard" class="flip-card flip-perspective mt-6">
+          <div class="flip-card-inner">
+            <!-- Sisi Depan: Input Jawaban Latihan Terbimbing -->
+            <div class="flip-face p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-emerald-50/95 to-sky-50/95 border-2 border-emerald-200 shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg animate-wiggle">✍️</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Cek Pemahaman Cepat (Kartu Latihan Terbimbing)</h3>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">
+                  Sisi Depan: Latihan
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 mb-3">
+                Dari studi kasus di atas (<strong>x = Rp20.000</strong> dan <strong>y = Rp30.000</strong>), berapakah total harga jika kamu membeli <strong>1 buku catatan dan 2 tempat pensil</strong> (<code class="font-mono font-bold text-blue-700">x + 2y</code>)?
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="number" id="guidedPracticeInput" placeholder="Masukkan angka rupiah, misal: 80000"
+                  class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <button type="button" onclick="checkGuidedPractice()"
+                  class="btn-aesthetic px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+                  Periksa Jawaban
+                </button>
+                <button type="button" onclick="toggleFlipCard('guidedPracticeFlipCard')"
+                  class="btn-aesthetic px-4 py-2.5 rounded-xl bg-white hover:bg-sky-50 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm">
+                  Balik Kartu: Pembahasan ↻
+                </button>
+              </div>
+              <p id="guidedPracticeFeedback" class="mt-2.5 text-xs font-bold"></p>
+            </div>
+
+            <!-- Sisi Belakang: Kunci Jawaban & Pembahasan Langkah demi Langkah -->
+            <div class="flip-face flip-back p-5 sm:p-6 rounded-2xl bg-slate-900 text-slate-100 border-2 border-blue-400 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-700">
+                  <span class="text-xs sm:text-sm font-extrabold text-emerald-400 flex items-center gap-1.5">
+                    <span>💡</span>
+                    <span>Kunci Jawaban & Pembahasan Latihan Terbimbing</span>
+                  </span>
+                  <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    Sisi Belakang
+                  </span>
+                </div>
+                <div class="font-mono text-xs sm:text-sm space-y-1.5 text-slate-200 mb-4">
+                  <div>• Diketahui: harga 1 buku (<strong>x</strong>) = Rp20.000, harga 1 tempat pensil (<strong>y</strong>) = Rp30.000</div>
+                  <div>• Model belanjaan: <strong>x + 2y</strong></div>
+                  <div>• Substitusi nilai: 20.000 + 2(30.000) = 20.000 + 60.000 = <span class="text-amber-300 font-bold">Rp80.000</span></div>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="toggleFlipCard('guidedPracticeFlipCard')"
+                  class="btn-aesthetic px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold text-xs sm:text-sm">
+                  Balik Kembali ke Soal Latihan ↺
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200/80">
+          <button onclick="goToPage(4)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Sebelumnya
+          </button>
+          <button onclick="goToPage(6)" class="btn-aesthetic px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-sm shadow-md">
+            Selanjutnya: Evaluasi (10 Soal) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 6: EVALUASI MANDIRI (10 SOAL PILIHAN GANDA + PEMBAHASAN)        -->
+    <!-- ======================================================================= -->
+    <section id="page-6" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              6
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Tahap Keenam</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Evaluasi Mandiri SPLDV (10 Soal)</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-100 to-sky-100 border border-white text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-emoji-pulse">🏆</span>
+            <span>Skor Maksimal 100</span>
+          </div>
+        </div>
+
+        <!-- 6A. Tampilan Pengerjaan Soal (1 Soal per Tampilan) -->
+        <div id="quiz-play">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-2 text-xs sm:text-sm font-bold">
+            <span id="qCounter" class="text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">Soal 1 dari 10</span>
+            <span id="answeredCounter" class="text-blue-700 bg-sky-100 px-3 py-1 rounded-full">Terjawab: 0/10</span>
+          </div>
+
+          <!-- Progress Bar Hijau-Biru -->
+          <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden mb-6 p-0.5">
+            <div id="progressFill" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-blue-600 transition-all duration-300" style="width: 10%;"></div>
+          </div>
+
+          <!-- Navigasi Nomor Soal Cepat -->
+          <div id="qNumberGrid" class="flex flex-wrap gap-1.5 mb-6"></div>
+
+          <!-- KOTAK PERTANYAAN DENGAN 3D FLIP CARD (SOAL DI DEPAN, PETUNJUK & PEMBAHASAN DI BELAKANG) -->
+          <div id="quizFlipCard" class="flip-card flip-perspective">
+            <div id="quizFlipCardInner" class="flip-card-inner">
+
+              <!-- SISI DEPAN KARTU SOAL -->
+              <div id="questionBox" class="flip-face bg-white rounded-2xl p-5 sm:p-6 border-2 border-slate-200 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100">
+                    <span id="qCardBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      Kartu Soal • Sisi Depan
+                    </span>
+                    <button type="button" onclick="flipQuizCard(true)"
+                      class="btn-aesthetic px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-blue-700 border border-sky-200 text-xs font-bold flex items-center gap-1.5">
+                      <span>Balik Kartu: Cek Konsep & Pembahasan ↻</span>
+                    </button>
+                  </div>
+                  <p id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></p>
+                  <div id="optionsContainer" class="space-y-2.5"></div>
+                </div>
+                <p id="quizFlipHintNote" class="mt-4 text-[11px] text-slate-400 italic">
+                  *Pilih salah satu jawaban di atas, atau balik kartu untuk melihat konsep & langkah penyelesaian soal ini.
+                </p>
+              </div>
+
+              <!-- SISI BELAKANG KARTU SOAL (PETUNJUK KONSEP & PEMBAHASAN LANGKAH DEMI LANGKAH) -->
+              <div class="flip-face flip-back rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white border-2 border-emerald-400 shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/80">
+                    <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                      <span>🧠</span>
+                      <span>Kartu Pembahasan • Sisi Belakang</span>
+                    </span>
+                    <button type="button" onclick="flipQuizCard(false)"
+                      class="btn-aesthetic px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 text-xs font-bold">
+                      Balik Kembali ke Soal ↺
+                    </button>
+                  </div>
+
+                  <div id="quizBackStatusBanner" class="p-3.5 rounded-xl mb-4 text-xs sm:text-sm font-bold"></div>
+
+                  <div class="p-4 rounded-xl bg-white/5 border border-white/10 mb-3">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 mb-1">Konsep Kunci SPLDV:</div>
+                    <p id="quizBackConceptText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/30">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1">Pembahasan Langkah demi Langkah:</div>
+                    <p id="quizBackExplanationText" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-slate-800 flex justify-between items-center">
+                  <span class="text-[11px] text-slate-400">Tutor: Tunas Prasetyo</span>
+                  <button type="button" onclick="flipQuizCard(false)"
+                    class="btn-aesthetic px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-xs shadow-sm">
+                    Kembali ke Pilihan Jawaban ↺
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Soal -->
+          <div class="flex justify-between items-center gap-3 mt-6">
+            <button id="prevQBtn" onclick="prevQuestion()" class="btn-aesthetic px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none">
+              ← Soal Sebelumnya
+            </button>
+            <button id="nextQBtn" onclick="nextQuestion()" class="btn-aesthetic px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-xs">
+              Soal Selanjutnya →
+            </button>
+            <button id="submitQBtn" onclick="handleQuizSubmitClick()" class="hidden btn-aesthetic px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-sm shadow-md">
+              Selesai & Koreksi Jawaban ✓
+            </button>
+          </div>
+        </div>
+
+        <!-- 6B. Tampilan Hasil Evaluasi & Pembahasan Lengkap -->
+        <div id="quiz-result" class="hidden animate-page">
+          <div class="rounded-2xl p-6 bg-gradient-to-br from-emerald-50 via-white to-sky-50 border border-sky-200 text-center mb-6 shadow-xs">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-2">
+              Hasil Evaluasi Mandiri
+            </span>
+            <h3 id="resultStudentMeta" class="text-base sm:text-lg font-bold text-slate-800"></h3>
+            <div class="my-3">
+              <span class="text-xs text-slate-500 block">Skor Evaluasi</span>
+              <span id="finalScoreText" class="text-5xl font-extrabold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent">100</span>
+            </div>
+            <p id="correctCountText" class="text-sm font-semibold text-slate-700"></p>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+            <button onclick="resetQuiz()" class="btn-aesthetic px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50">
+              ↻ Ulangi Evaluasi
+            </button>
+            <button onclick="goToPage(7)" class="btn-aesthetic px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-xs sm:text-sm shadow-md">
+              Lanjut ke Tahap 7: Refleksi & Kirim ke Guru →
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h4 class="text-base font-extrabold text-slate-900">Kartu Pembahasan Interaktif Per Soal (Klik untuk Balik Kartu):</h4>
+          </div>
+          <div id="reviewContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[34rem] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Navigasi Antar Halaman e-LKPD -->
+        <div class="flex justify-between items-center mt-8 pt-5 border-t border-slate-200/80">
+          <button onclick="goToPage(5)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Tahap 5
+          </button>
+          <button onclick="goToPage(7)" class="btn-aesthetic px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm">
+            Selanjutnya: Refleksi →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 7: REFLEKSI & KIRIM SEMUA DATA KE GOOGLE SHEETS                 -->
+    <!-- ======================================================================= -->
+    <section id="page-7" class="page-section hidden animate-page">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg border border-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-sky-100">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+              7
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Tahap Ketujuh (Penutup)</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Refleksi Belajar & Pengiriman Data</h2>
+            </div>
+          </div>
+          <div class="animate-sticker px-3.5 py-1.5 rounded-2xl bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-800 flex items-center gap-1.5 shadow-2xs">
+            <span class="text-base animate-wiggle">🌿</span>
+            <span>Selesai Belajar</span>
+          </div>
+        </div>
+
+        <!-- Ringkasan Data Siswa Sebelum Dikirim -->
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 p-5 mb-6">
+          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">Ringkasan Rekapitulasi Belajar</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <div class="bg-white p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 block text-xs">Nama Siswa</span>
+              <strong id="recapNama" class="text-slate-900">-</strong>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 block text-xs">Kelas</span>
+              <strong id="recapKelas" class="text-slate-900">-</strong>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 block text-xs">Skor Evaluasi</span>
+              <strong id="recapSkor" class="text-emerald-700">Belum dikerjakan</strong>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-slate-100">
+              <span class="text-slate-400 block text-xs">Status Apersepsi</span>
+              <strong id="recapApersepsi" class="text-blue-600">Belum diisi</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pilihan Tingkat Pemahaman (Emotikon Interaktif) -->
+        <div class="mb-6">
+          <label class="block text-sm font-extrabold text-slate-900 mb-3">
+            1. Bagaimana tingkat pemahamanmu setelah mempelajari materi SPLDV hari ini?
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="moodOptions">
+            <button type="button" onclick="selectMood('Sangat Paham & Percaya Diri 😄', this)"
+              class="mood-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 text-left transition flex items-center gap-3">
+              <span class="text-3xl">😄</span>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Sangat Paham</div>
+                <div class="text-xs text-slate-500">Siap mengerjakan soal SPLDV</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectMood('Cukup Paham 🙂', this)"
+              class="mood-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 text-left transition flex items-center gap-3">
+              <span class="text-3xl">🙂</span>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Cukup Paham</div>
+                <div class="text-xs text-slate-500">Perlu sedikit latihan lagi</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="selectMood('Masih Perlu Bimbingan 🤔', this)"
+              class="mood-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 text-left transition flex items-center gap-3">
+              <span class="text-3xl">🤔</span>
+              <div>
+                <div class="font-bold text-sm text-slate-900">Perlu Bimbingan</div>
+                <div class="text-xs text-slate-500">Ingin berdiskusi dengan tutor</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kesan & Pesan -->
+        <div class="mb-6">
+          <label for="refleksiText" class="block text-sm font-extrabold text-slate-900 mb-2">
+            2. Tuliskan bagian materi yang paling kamu sukai atau hal yang masih membingungkan, serta pesan untuk Tutor Tunas Prasetyo:
+          </label>
+          <textarea id="refleksiText" rows="4"
+            placeholder="Contoh: Saya paling suka bagian simulasi grafik karena terlihat jelas titik potong garis hijau dan biru. Terima kasih Pak Tunas Prasetyo!"
+            class="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition"></textarea>
+        </div>
+
+        <!-- Tombol Utama Kirim Data ke Google Sheets & Cetak PDF -->
+        <div class="bg-white rounded-2xl p-5 border border-sky-200 shadow-sm mb-6">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="sendSheetsBtn" onclick="submitAllToGoogleSheets()"
+              class="btn-aesthetic flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 hover:from-emerald-600 hover:to-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+              <span>📤 Kirim Semua Hasil ke Google Sheets</span>
+            </button>
+            <button onclick="prepareAndPrintPDF()"
+              class="btn-aesthetic py-3.5 px-5 rounded-xl border-2 border-sky-300 bg-sky-50 hover:bg-sky-100 text-blue-800 font-bold text-sm flex items-center justify-center gap-2">
+              <span>🖨️ Cetak / Simpan PDF</span>
+            </button>
+          </div>
+          <p id="sheetsSubmitFeedback" class="mt-3 text-xs sm:text-sm font-semibold text-center text-slate-500">
+            Data akan dikirim otomatis ke Spreadsheet Tutor Tunas Prasetyo.
+          </p>
+        </div>
+
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200/80">
+          <button onclick="goToPage(6)" class="btn-aesthetic px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50">
+            ← Kembali ke Evaluasi
+          </button>
+          <button onclick="goToPage(0)" class="text-xs font-bold text-emerald-700 hover:underline">
+            Kembali ke Halaman Awal
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AREA KHUSUS CETAK PDF LENGKAP (TERSEMBUNYI DI LAYAR, TAMPIL SAAT PRINT) -->
+    <div id="printAllReport" class="hidden mt-6 p-6 bg-white border border-slate-300 rounded-2xl">
+      <h2 class="text-xl font-bold text-slate-900 border-b pb-2 mb-3">Laporan Hasil Belajar e-LKPD SPLDV Kelas 9 SMP</h2>
+      <p class="text-sm mb-1"><strong>Tutor:</strong> Tunas Prasetyo</p>
+      <p class="text-sm mb-1" id="printStudentLine"></p>
+      <p class="text-sm mb-1" id="printScoreLine"></p>
+      <p class="text-sm mb-3" id="printApersepsiLine"></p>
+      <p class="text-sm mb-4" id="printRefleksiLine"></p>
+      <h3 class="font-bold text-base mb-2">Rekap Pembahasan Evaluasi:</h3>
+      <div id="printReviewList" class="space-y-2 text-xs"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GLOBAL, STATE SISWA & NAVIGASI HALAMAN
+    // =========================================================================
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyD57MBbTaRWdudXb3RdsrrOX4_vZja3eEOq6YX6R81kzSBbMkBwqUqL0BLLidRdAvH/exec";
+
+    let currentPage = 0;
+    let loadedStudentsList = [];
+    let studentData = {
+      nama: "",
+      kelas: "",
+      apersepsi: "",
+      skor: null,
+      benar: 0,
+      mood: "",
+      refleksi: ""
+    };
+
+    function startLearning() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value.trim();
+
+      if (!nama || !kelas) {
+        showToast("Silakan isi Nama Lengkap dan Kelas terlebih dahulu!", "⚠️");
+        return;
+      }
+
+      studentData.nama = nama;
+      studentData.kelas = kelas;
+      document.getElementById("headerStudentLabel").textContent = `${nama} (${kelas})`;
+      showToast(`Selamat belajar, ${nama}!`, "🚀");
+      goToPage(1);
+    }
+
+    function goToPage(pageIndex) {
+      if (pageIndex > 0 && (!studentData.nama || !studentData.kelas)) {
+        const nama = document.getElementById("inputNama").value.trim();
+        const kelas = document.getElementById("inputKelas").value.trim();
+        if (nama && kelas) {
+          studentData.nama = nama;
+          studentData.kelas = kelas;
+          document.getElementById("headerStudentLabel").textContent = `${nama} (${kelas})`;
+        } else {
+          showToast("Isi Nama dan Kelas di halaman awal terlebih dahulu!", "⚠️");
+          pageIndex = 0;
+        }
+      }
+
+      currentPage = pageIndex;
+
+      // Sembunyikan semua halaman & tampilkan halaman aktif
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`page-${pageIndex}`);
+      if (target) {
+        target.classList.remove("hidden");
+        target.classList.remove("animate-page");
+        void target.offsetWidth;
+        target.classList.add("animate-page");
+      }
+
+      // Atur visibilitas top header & highlight tombol stepper
+      const topHeader = document.getElementById("topHeader");
+      if (pageIndex === 0) {
+        topHeader.classList.add("hidden");
+      } else {
+        topHeader.classList.remove("hidden");
+      }
+
+      document.querySelectorAll(".step-pill").forEach(pill => {
+        const navIdx = parseInt(pill.getAttribute("data-nav"), 10);
+        if (navIdx === pageIndex) {
+          pill.className = "step-pill px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-blue-600 text-white shadow-xs transition flex items-center gap-1.5";
+        } else {
+          pill.className = "step-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 text-slate-600 hover:bg-sky-50 hover:text-blue-700 border border-slate-200/80 transition flex items-center gap-1.5";
+        }
+      });
+
+      // Inisialisasi khusus per halaman
+      if (pageIndex === 4) {
+        setTimeout(resizeAndDrawGraph, 50);
+      } else if (pageIndex === 6) {
+        renderQuestion();
+      } else if (pageIndex === 7) {
+        updateRecapSummary();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // HALAMAN 3: APERSEPSI
+    // =========================================================================
+    function saveApersepsiLive() {
+      const val = document.getElementById("apersepsiAnswer").value.trim();
+      studentData.apersepsi = val;
+      const status = document.getElementById("apersepsiSavedStatus");
+      status.textContent = val ? "✓ Jawaban tersimpan otomatis" : "";
+    }
+
+    function toggleHintApersepsi() {
+      const box = document.getElementById("hintApersepsiBox");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    // =========================================================================
+    // HALAMAN 4: LABORATORIUM GRAFIK SPLDV INTERAKTIF
+    // =========================================================================
+    function resetGraphSliders() {
+      document.getElementById("a1").value = 1;
+      document.getElementById("b1").value = 1;
+      document.getElementById("c1").value = 6;
+      document.getElementById("a2").value = 1;
+      document.getElementById("b2").value = -1;
+      document.getElementById("c2").value = 2;
+      updateGraph();
+      showToast("Grafik dikembalikan ke persamaan awal.", "📐");
+    }
+
+    function resizeAndDrawGraph() {
+      const wrapper = document.getElementById("canvasWrapper");
+      const canvas = document.getElementById("spldvCanvas");
+      if (!wrapper || !canvas) return;
+      const rect = wrapper.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      updateGraph();
+    }
+
+    function updateGraph() {
+      const canvas = document.getElementById("spldvCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const a1 = parseFloat(document.getElementById("a1").value);
+      const b1 = parseFloat(document.getElementById("b1").value);
+      const c1 = parseFloat(document.getElementById("c1").value);
+      const a2 = parseFloat(document.getElementById("a2").value);
+      const b2 = parseFloat(document.getElementById("b2").value);
+      const c2 = parseFloat(document.getElementById("c2").value);
+
+      document.getElementById("val_a1").textContent = a1;
+      document.getElementById("val_b1").textContent = b1;
+      document.getElementById("val_c1").textContent = c1;
+      document.getElementById("val_a2").textContent = a2;
+      document.getElementById("val_b2").textContent = b2;
+      document.getElementById("val_c2").textContent = c2;
+
+      document.getElementById("eq1Text").textContent = `${a1}x + (${b1})y = ${c1}`;
+      document.getElementById("eq2Text").textContent = `${a2}x + (${b2})y = ${c2}`;
+
+      const w = canvas.width || 480;
+      const h = canvas.height || 360;
+      const scale = Math.max(18, Math.min(w, h) / 16);
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid Kartesius
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      for (let x = cx % scale; x < w; x += scale) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+      for (let y = cy % scale; y < h; y += scale) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Sumbu Utama X & Y
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, h);
+      ctx.stroke();
+
+      // Label angka sumbu
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 10px JetBrains Mono, monospace";
+      for (let i = -8; i <= 8; i++) {
+        if (i === 0) continue;
+        ctx.fillText(i.toString(), cx + i * scale - 4, cy + 12);
+        ctx.fillText(i.toString(), cx + 5, cy - i * scale + 3);
+      }
+
+      function drawEquationLine(a, b, c, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        if (b !== 0) {
+          const xMin = -15;
+          const yMin = (c - a * xMin) / b;
+          const xMax = 15;
+          const yMax = (c - a * xMax) / b;
+          ctx.moveTo(cx + xMin * scale, cy - yMin * scale);
+          ctx.lineTo(cx + xMax * scale, cy - yMax * scale);
+        } else if (a !== 0) {
+          const xConst = c / a;
+          ctx.moveTo(cx + xConst * scale, 0);
+          ctx.lineTo(cx + xConst * scale, h);
+        }
+        ctx.stroke();
+      }
+
+      drawEquationLine(a1, b1, c1, "#059669"); // Garis 1 Hijau
+      drawEquationLine(a2, b2, c2, "#2563eb"); // Garis 2 Biru
+
+      // Hitung titik potong dengan Aturan Cramer
+      const det = a1 * b2 - a2 * b1;
+      const resultBadge = document.getElementById("intersectionResult");
+
+      if (det !== 0) {
+        const ix = (c1 * b2 - c2 * b1) / det;
+        const iy = (a1 * c2 - a2 * c1) / det;
+        const px = cx + ix * scale;
+        const py = cy - iy * scale;
+
+        // Lingkaran highlight titik potong
+        ctx.fillStyle = "rgba(37, 99, 235, 0.22)";
+        ctx.beginPath();
+        ctx.arc(px, py, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#059669";
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 11px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(`(${ix.toFixed(1)}, ${iy.toFixed(1)})`, px + 10, py - 8);
+
+        resultBadge.textContent = `Titik Potong (Himpunan Penyelesaian): (${ix.toFixed(2)}, ${iy.toFixed(2)})`;
+        resultBadge.className = "mt-4 p-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-sky-50 border border-emerald-200 text-slate-800 font-bold text-center text-xs sm:text-sm";
+      } else {
+        resultBadge.textContent = "Kedua garis sejajar atau berimpit (tidak memiliki satu titik potong unik).";
+        resultBadge.className = "mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-center text-xs sm:text-sm";
+      }
+    }
+
+    // =========================================================================
+    // HALAMAN 5: KONTROL 3D FLIP KARTU METODE SPLDV & LATIHAN TERBIMBING
+    // =========================================================================
+    function toggleFlipCard(cardId) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.toggle("is-flipped");
+      }
+    }
+
+    function checkGuidedPractice() {
+      const raw = document.getElementById("guidedPracticeInput").value.trim();
+      const fb = document.getElementById("guidedPracticeFeedback");
+      const val = parseFloat(raw);
+      if (!raw || isNaN(val)) {
+        fb.textContent = "⚠️ Masukkan angka terlebih dahulu ya!";
+        fb.className = "mt-2 text-xs font-bold text-amber-700";
+        return;
+      }
+      if (val === 80000) {
+        fb.textContent = "✅ Tepat sekali! x + 2y = 20.000 + 2(30.000) = 20.000 + 60.000 = Rp80.000.";
+        fb.className = "mt-2 text-xs font-bold text-emerald-700";
+        showToast("Jawaban latihan terbimbing benar! Kartu pembahasan dibuka.", "🎉");
+        const card = document.getElementById("guidedPracticeFlipCard");
+        if (card && !card.classList.contains("is-flipped")) {
+          setTimeout(() => card.classList.add("is-flipped"), 650);
+        }
+      } else {
+        fb.textContent = "❌ Belum tepat. Ingat: x = 20.000 dan y = 30.000, hitunglah 20.000 + (2 × 30.000) atau klik 'Balik Kartu: Pembahasan ↻'.";
+        fb.className = "mt-2 text-xs font-bold text-blue-700";
+      }
+    }
+
+    // =========================================================================
+    // HALAMAN 6: BANK 10 SOAL EVALUASI SPLDV
+    // =========================================================================
+    const questions = [
+      {
+        q: "1. Manakah di bawah ini yang merupakan Sistem Persamaan Linear Dua Variabel (SPLDV)?",
+        options: [
+          "x² + y = 5 dan x - y = 1",
+          "2x + 3y = 12 dan x - y = 1",
+          "2x + 3 = 9 dan 4x - 1 = 7",
+          "x + y + z = 6 dan 2x - y = 3"
+        ],
+        answer: 1,
+        concept: "Bentuk umum SPLDV memiliki tepat 2 persamaan linear, dengan 2 variabel yang masing-masing berpangkat 1.",
+        explanation: "SPLDV terdiri dari dua persamaan yang masing-masing memiliki dua variabel berpangkat satu (linear), yaitu 2x + 3y = 12 dan x - y = 1."
+      },
+      {
+        q: "2. Himpunan penyelesaian dari sistem persamaan x + y = 7 dan x - y = 3 adalah...",
+        options: [
+          "{(5, 2)}",
+          "{(2, 5)}",
+          "{(4, 3)}",
+          "{(6, 1)}"
+        ],
+        answer: 0,
+        concept: "Gunakan Metode Eliminasi dengan menjumlahkan kedua persamaan karena koefisien y berlawanan tanda (+y dan -y).",
+        explanation: "Jumlahkan kedua persamaan: (x + y) + (x - y) = 7 + 3 → 2x = 10 → x = 5. Substitusi ke x + y = 7 → 5 + y = 7 → y = 2."
+      },
+      {
+        q: "3. Diketahui sistem persamaan 2x + y = 11 dan x + y = 7. Nilai x yang memenuhi adalah...",
+        options: [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        answer: 2,
+        concept: "Koefisien variabel y sudah sama (+1), sehingga langsung kurangkan kedua persamaan untuk mengeliminasi y.",
+        explanation: "Kurangkan persamaan pertama dengan kedua: (2x + y) - (x + y) = 11 - 7 → x = 4."
+      },
+      {
+        q: "4. Jika y = 2x dan x + y = 12, maka nilai dari y adalah...",
+        options: [
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        answer: 2,
+        concept: "Gunakan Metode Substitusi dengan mengganti variabel y pada persamaan kedua menjadi 2x.",
+        explanation: "Substitusi y = 2x ke x + y = 12 → x + 2x = 12 → 3x = 12 → x = 4. Maka y = 2(4) = 8."
+      },
+      {
+        q: "5. Penyelesaian dari 3x + 2y = 16 dan x - y = 2 adalah (x, y). Nilai dari x + y adalah...",
+        options: [
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        answer: 1,
+        concept: "Ubah x - y = 2 menjadi x = y + 2, lalu substitusikan ke persamaan pertama.",
+        explanation: "Dari x - y = 2 didapat x = y + 2. Substitusi ke 3(y + 2) + 2y = 16 → 5y + 6 = 16 → 5y = 10 → y = 2 dan x = 4. Jadi x + y = 4 + 2 = 6."
+      },
+      {
+        q: "6. Harga 3 buku tulis dan 2 pensil adalah Rp13.000,00. Sedangkan harga 1 buku tulis dan 2 pensil adalah Rp7.000,00. Harga 1 buku tulis adalah...",
+        options: [
+          "Rp2.000,00",
+          "Rp2.500,00",
+          "Rp3.000,00",
+          "Rp3.500,00"
+        ],
+        answer: 2,
+        concept: "Misalkan buku = b dan pensil = p. Karena jumlah pensil sama (2p), kurangkan kedua persamaan.",
+        explanation: "Eliminasi pensil: (3b + 2p) - (b + 2p) = 13.000 - 7.000 → 2b = 6.000 → b = Rp3.000,00."
+      },
+      {
+        q: "7. Keliling sebuah persegi panjang adalah 30 cm. Jika panjangnya 5 cm lebih dari lebarnya, maka luas persegi panjang tersebut adalah...",
+        options: [
+          "40 cm²",
+          "50 cm²",
+          "60 cm²",
+          "75 cm²"
+        ],
+        answer: 1,
+        concept: "Keliling persegi panjang K = 2(p + l), sehingga p + l = K / 2. Substitusikan p = l + 5.",
+        explanation: "2(p + l) = 30 → p + l = 15. Karena p = l + 5, maka (l + 5) + l = 15 → 2l = 10 → l = 5 cm dan p = 10 cm. Luas = 10 × 5 = 50 cm²."
+      },
+      {
+        q: "8. Di tempat parkir terdapat 20 kendaraan yang terdiri atas sepeda motor (roda 2) dan mobil (roda 4). Jumlah seluruh roda adalah 56. Banyak mobil di tempat parkir adalah...",
+        options: [
+          "6 mobil",
+          "8 mobil",
+          "10 mobil",
+          "12 mobil"
+        ],
+        answer: 1,
+        concept: "Buat dua persamaan: jumlah kendaraan (m + b = 20) dan jumlah roda (2m + 4b = 56).",
+        explanation: "m + b = 20 dan 2m + 4b = 56 (disederhanakan menjadi m + 2b = 28). Kurangkan keduanya didapat b = 8 mobil."
+      },
+      {
+        q: "9. Jumlah dua bilangan cacah adalah 25 dan selisihnya adalah 7. Hasil kali kedua bilangan tersebut adalah...",
+        options: [
+          "126",
+          "136",
+          "144",
+          "154"
+        ],
+        answer: 2,
+        concept: "Modelkan menjadi x + y = 25 dan x - y = 7, lalu cari nilai x dan y sebelum dikalikan.",
+        explanation: "x + y = 25 dan x - y = 7 → 2x = 32 → x = 16, maka y = 9. Hasil kali = 16 × 9 = 144."
+      },
+      {
+        q: "10. Secara geometris, jika dua garis pada SPLDV saling sejajar dan tidak berimpit, maka banyak penyelesaiannya adalah...",
+        options: [
+          "Tepat satu penyelesaian",
+          "Dua penyelesaian",
+          "Tak hingga banyak penyelesaian",
+          "Tidak memiliki penyelesaian"
+        ],
+        answer: 3,
+        concept: "Himpunan penyelesaian SPLDV pada metode grafik ditunjukkan oleh titik potong kedua garis.",
+        explanation: "Dua garis sejajar tidak pernah berpotongan, sehingga tidak memiliki himpunan penyelesaian."
+      }
+    ];
+
+    let currentQIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function flipQuizCard(showBack) {
+      const card = document.getElementById("quizFlipCard");
+      if (!card) return;
+      updateQuizCardBackContent();
+      if (showBack) {
+        card.classList.add("is-flipped");
+      } else {
+        card.classList.remove("is-flipped");
+      }
+    }
+
+    function updateQuizCardBackContent() {
+      const q = questions[currentQIdx];
+      const userAns = userAnswers[currentQIdx];
+      const labels = ["A", "B", "C", "D"];
+      const statusBanner = document.getElementById("quizBackStatusBanner");
+
+      if (userAns === null) {
+        statusBanner.className = "p-3.5 rounded-xl mb-4 text-xs sm:text-sm font-bold bg-sky-500/20 text-sky-200 border border-sky-400/30";
+        statusBanner.innerHTML = "💡 Kamu belum memilih opsi jawaban pada soal ini. Pelajari konsep kuncinya di bawah sebelum kembali memilih jawaban!";
+      } else if (userAns === q.answer) {
+        statusBanner.className = "p-3.5 rounded-xl mb-4 text-xs sm:text-sm font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40";
+        statusBanner.innerHTML = `✅ Pilihanmu (${labels[userAns]}. ${q.options[userAns]}) TEPAT SEKALI!`;
+      } else {
+        statusBanner.className = "p-3.5 rounded-xl mb-4 text-xs sm:text-sm font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40";
+        statusBanner.innerHTML = `🔍 Pilihanmu: ${labels[userAns]}. ${q.options[userAns]} — Kunci Jawaban: <span class="text-emerald-300 underline">${labels[q.answer]}. ${q.options[q.answer]}</span>`;
+      }
+
+      document.getElementById("quizBackConceptText").textContent = q.concept;
+      document.getElementById("quizBackExplanationText").textContent = q.explanation;
+    }
+
+    function triggerQuizSlideTransition(direction) {
+      const card = document.getElementById("quizFlipCard");
+      if (!card) return;
+      card.classList.remove("is-flipped", "animate-quiz-flip-next", "animate-quiz-flip-prev");
+      void card.offsetWidth; // trigger reflow agar animasi berjalan ulang
+      if (direction === "next") {
+        card.classList.add("animate-quiz-flip-next");
+      } else if (direction === "prev") {
+        card.classList.add("animate-quiz-flip-prev");
+      }
+    }
+
+    function renderQuestion(slideDirection = null) {
+      const q = questions[currentQIdx];
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+
+      if (slideDirection) {
+        triggerQuizSlideTransition(slideDirection);
+      } else {
+        const card = document.getElementById("quizFlipCard");
+        if (card) card.classList.remove("is-flipped");
+      }
+
+      document.getElementById("qCounter").textContent = `Soal ${currentQIdx + 1} dari ${questions.length}`;
+      document.getElementById("qCardBadge").textContent = `Kartu Soal #${currentQIdx + 1} • Sisi Depan`;
+      document.getElementById("answeredCounter").textContent = `Terjawab: ${answeredCount}/${questions.length}`;
+      document.getElementById("progressFill").style.width = `${((currentQIdx + 1) / questions.length) * 100}%`;
+      document.getElementById("questionText").textContent = q.q;
+
+      // Render nomor soal cepat
+      const numGrid = document.getElementById("qNumberGrid");
+      numGrid.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const isCurrent = idx === currentQIdx;
+        const isAnswered = userAnswers[idx] !== null;
+        const nBtn = document.createElement("button");
+        nBtn.textContent = idx + 1;
+        nBtn.className = isCurrent
+          ? "w-8 h-8 rounded-lg text-xs font-extrabold bg-gradient-to-r from-emerald-500 to-blue-600 text-white shadow-xs"
+          : isAnswered
+            ? "w-8 h-8 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300"
+            : "w-8 h-8 rounded-lg text-xs font-bold bg-white text-slate-500 border border-slate-200 hover:border-blue-300";
+        nBtn.onclick = () => {
+          const dir = idx > currentQIdx ? "next" : idx < currentQIdx ? "prev" : null;
+          currentQIdx = idx;
+          renderQuestion(dir);
+        };
+        numGrid.appendChild(nBtn);
+      });
+
+      // Render pilihan ganda
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      q.options.forEach((optText, idx) => {
+        const isSelected = userAnswers[currentQIdx] === idx;
+        const btn = document.createElement("button");
+        btn.className = isSelected
+          ? "w-full text-left p-4 rounded-2xl border-2 border-blue-600 bg-gradient-to-r from-emerald-50 to-sky-50 font-bold text-slate-900 transition flex items-center gap-3 shadow-2xs"
+          : "w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 text-slate-700 font-medium transition flex items-center gap-3";
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${isSelected ? 'bg-gradient-to-br from-emerald-500 to-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">
+            ${labels[idx]}
+          </span>
+          <span class="text-sm sm:text-base">${optText}</span>
+        `;
+        btn.onclick = () => {
+          userAnswers[currentQIdx] = idx;
+          renderQuestion();
+          updateQuizCardBackContent();
+        };
+        container.appendChild(btn);
+      });
+
+      document.getElementById("prevQBtn").disabled = currentQIdx === 0;
+      if (currentQIdx === questions.length - 1) {
+        document.getElementById("nextQBtn").classList.add("hidden");
+        document.getElementById("submitQBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("nextQBtn").classList.remove("hidden");
+        document.getElementById("submitQBtn").classList.add("hidden");
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQIdx > 0) {
+        currentQIdx--;
+        renderQuestion("prev");
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQIdx < questions.length - 1) {
+        currentQIdx++;
+        renderQuestion("next");
+      }
+    }
+
+    // =========================================================================
+    // ANIMASI LATAR BELAKANG MATEMATIKA SPLDV (GARIS BERPOTONGAN HIJAU-BIRU)
+    // =========================================================================
+    function initMathBackgroundAnimation() {
+      const canvas = document.getElementById("bgMathCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const mathSymbols = [
+        "a₁x + b₁y = c₁",
+        "a₂x + b₂y = c₂",
+        "(x, y)",
+        "2x + 3y = 12",
+        "x - y = 2",
+        "y = mx + c",
+        "Eliminasi",
+        "Substitusi",
+        "Grafik",
+        "∑",
+        "="
+      ];
+
+      const particles = Array.from({ length: 18 }, (_, i) => ({
+        text: mathSymbols[i % mathSymbols.length],
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.2 - Math.random() * 0.35,
+        size: 12 + Math.random() * 6,
+        isBlue: i % 2 === 0
+      }));
+
+      let t = 0;
+      function animateBg() {
+        ctx.clearRect(0, 0, width, height);
+        t += 0.012;
+
+        // 1. Grid Kartesius Samar
+        const gridSize = 60;
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.08)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < width; x += gridSize) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < height; y += gridSize) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        // 2. Dua Garis Linear SPLDV Dinamis yang Berpotongan
+        const ix = width * 0.5 + Math.sin(t * 0.7) * (width * 0.18);
+        const iy = height * 0.48 + Math.cos(t * 0.6) * (height * 0.14);
+
+        const slope1 = 0.45 + Math.sin(t * 0.5) * 0.25;
+        const slope2 = -0.55 + Math.cos(t * 0.4) * 0.25;
+
+        // Garis Hijau Emerald
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.24)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(0, iy - slope1 * ix);
+        ctx.lineTo(width, iy + slope1 * (width - ix));
+        ctx.stroke();
+
+        // Garis Biru Royal
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.24)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(0, iy - slope2 * ix);
+        ctx.lineTo(width, iy + slope2 * (width - ix));
+        ctx.stroke();
+
+        // Titik Potong Bercahaya (x, y)
+        const pulseRadius = 10 + Math.sin(t * 3) * 4;
+        ctx.fillStyle = "rgba(37, 99, 235, 0.18)";
+        ctx.beginPath();
+        ctx.arc(ix, iy, pulseRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(5, 150, 105, 0.60)";
+        ctx.beginPath();
+        ctx.arc(ix, iy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = "600 11px JetBrains Mono, monospace";
+        ctx.fillStyle = "rgba(15, 23, 42, 0.34)";
+        ctx.fillText("HP: (x, y)", ix + 12, iy - 8);
+
+        // 3. Partikel Simbol & Persamaan SPLDV Melayang
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -30) {
+            p.y = height + 20;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -80) p.x = width + 40;
+          if (p.x > width + 80) p.x = -40;
+
+          ctx.font = `700 ${p.size}px JetBrains Mono, monospace`;
+          ctx.fillStyle = p.isBlue
+            ? "rgba(37, 99, 235, 0.22)"
+            : "rgba(5, 150, 105, 0.22)";
+          ctx.fillText(p.text, p.x, p.y);
+        });
+
+        requestAnimationFrame(animateBg);
+      }
+
+      animateBg();
+    }
+
+    // =========================================================================
+    // MUAT DATA SISWA DARI GOOGLE APPS SCRIPT (GET)
+    // =========================================================================
+    async function fetchStudentsFromSheets() {
+      const btn = document.getElementById("fetchStudentsBtn");
+      const label = document.getElementById("sheetsConnectionLabel");
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳ Memuat...</span>`;
+
+      try {
+        const res = await fetch(GOOGLE_SHEETS_WEBAPP_URL, { method: "GET" });
+        const json = await res.json();
+        const records = Array.isArray(json) ? json : (json.data || json.siswa || []);
+
+        if (records.length > 0) {
+          loadedStudentsList = records;
+          const dropdown = document.getElementById("studentSelectDropdown");
+          dropdown.innerHTML = `<option value="">-- Pilih Nama Siswa (${records.length} data) --</option>`;
+
+          records.forEach((item, idx) => {
+            const nama = item.nama || item.Nama || item.name || `Siswa ${idx + 1}`;
+            const kelas = item.kelas || item.Kelas || item.class || "";
+            const opt = document.createElement("option");
+            opt.value = idx;
+            opt.textContent = kelas ? `${nama} (${kelas})` : nama;
+            dropdown.appendChild(opt);
+          });
+
+          document.getElementById("studentDropdownWrapper").classList.remove("hidden");
+          label.textContent = `Berhasil memuat ${records.length} data siswa dari Sheets`;
+          showToast(`Berhasil memuat ${records.length} data siswa!`, "✅");
+        } else {
+          label.textContent = "Database Sheets kosong, silakan isi nama secara manual";
+          showToast("Belum ada daftar siswa di Sheets, silakan ketik manual.", "ℹ️");
+        }
+      } catch (err) {
+        label.textContent = "Mode input manual aktif (siap kirim ke Sheets)";
+        showToast("Silakan ketik Nama dan Kelas secara manual.", "✍️");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span class="animate-wiggle">🔄</span><span>Muat Data Siswa dari Sheets</span>`;
+      }
+    }
+
+    function applySelectedStudent() {
+      const idx = document.getElementById("studentSelectDropdown").value;
+      if (idx === "") return;
+      const item = loadedStudentsList[parseInt(idx, 10)];
+      if (!item) return;
+      document.getElementById("inputNama").value = item.nama || item.Nama || item.name || "";
+      document.getElementById("inputKelas").value = item.kelas || item.Kelas || item.class || "";
+      showToast("Identitas siswa berhasil diisi otomatis!", "✨");
+    }
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg, icon = "✨") {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastMessage").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // HALAMAN 5: TAB METODE SPLDV & LATIHAN TERBIMBING
+    // =========================================================================
+    function selectMethodTab(methodName, btnEl) {
+      document.querySelectorAll(".method-panel").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".method-tab").forEach(b => {
+        b.className = "method-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-50 transition";
+      });
+
+      const targetPanel = document.getElementById("method-" + methodName);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+      if (btnEl) {
+        btnEl.className = "method-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-blue-600 text-white shadow-xs transition";
+      }
+    }
+
+    function handleQuizSubmitClick() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        document.getElementById("confirmText").textContent = `Masih terdapat ${unanswered} soal yang belum kamu jawab. Apakah kamu yakin ingin menyelesaikan evaluasi sekarang?`;
+        document.getElementById("confirmModal").classList.remove("hidden");
+      } else {
+        forceSubmitQuiz();
+      }
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    function forceSubmitQuiz() {
+      closeConfirmModal();
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) correctCount++;
+      });
+
+      const score = correctCount * 10;
+      studentData.skor = score;
+      studentData.benar = correctCount;
+
+      document.getElementById("quiz-play").classList.add("hidden");
+      document.getElementById("quiz-result").classList.remove("hidden");
+
+      document.getElementById("resultStudentMeta").textContent = `${studentData.nama} — Kelas ${studentData.kelas}`;
+      document.getElementById("finalScoreText").textContent = score;
+      document.getElementById("correctCountText").textContent = `Benar ${correctCount} dari ${questions.length} soal`;
+
+      renderReview();
+      showToast(`Evaluasi selesai! Skormu: ${score}`, "🎉");
+    }
+
+    function renderReview() {
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      questions.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+        const userText = userAns !== null ? `${labels[userAns]}. ${q.options[userAns]}` : "Tidak dijawab";
+        const correctText = `${labels[q.answer]}. ${q.options[q.answer]}`;
+
+        const flipWrapper = document.createElement("div");
+        flipWrapper.id = `reviewFlipCard-${idx}`;
+        flipWrapper.className = "flip-card flip-perspective cursor-pointer";
+        flipWrapper.onclick = () => toggleFlipCard(`reviewFlipCard-${idx}`);
+
+        flipWrapper.innerHTML = `
+          <div class="flip-card-inner">
+            <!-- Sisi Depan Kartu Hasil -->
+            <div class="flip-face p-4 rounded-2xl border-2 ${isCorrect ? 'border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-white' : 'border-sky-200 bg-gradient-to-br from-sky-50/80 to-white'} shadow-2xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white'}">
+                    ${isCorrect ? 'Benar ✅' : 'Perlu Dicermati ❌'}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-500">Klik untuk Balik ↻</span>
+                </div>
+                <div class="font-bold text-slate-900 text-xs sm:text-sm mb-2 leading-snug">${q.q}</div>
+                <div class="text-xs space-y-1">
+                  <div>Jawabanmu: <strong class="${isCorrect ? 'text-emerald-700' : 'text-blue-700'}">${userText}</strong></div>
+                  ${!isCorrect ? `<div>Kunci: <strong class="text-emerald-700">${correctText}</strong></div>` : ''}
+                </div>
+              </div>
+              <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] font-bold text-blue-600 flex items-center justify-between">
+                <span>Lihat Pembahasan Langkah demi Langkah</span>
+                <span>↻</span>
+              </div>
+            </div>
+
+            <!-- Sisi Belakang Kartu Hasil (Pembahasan) -->
+            <div class="flip-face flip-back p-4 rounded-2xl bg-slate-900 text-slate-100 border-2 ${isCorrect ? 'border-emerald-400' : 'border-sky-400'} shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-slate-700">
+                  <span class="text-[11px] font-extrabold text-emerald-400">Pembahasan Soal #${idx + 1}</span>
+                  <span class="text-[11px] text-sky-300 font-bold">Balik Kembali ↺</span>
+                </div>
+                <p class="text-xs text-slate-200 leading-relaxed mb-2">${q.explanation}</p>
+              </div>
+              <div class="text-[11px] font-mono text-amber-300">
+                Kunci: ${correctText}
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(flipWrapper);
+      });
+    }
+
+    function resetQuiz() {
+      currentQIdx = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      studentData.skor = null;
+      studentData.benar = 0;
+      document.getElementById("quiz-result").classList.add("hidden");
+      document.getElementById("quiz-play").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // HALAMAN 7: REFLEKSI & PENGIRIMAN DATA KE GOOGLE SHEETS
+    // =========================================================================
+    function selectMood(moodLabel, btnEl) {
+      studentData.mood = moodLabel;
+      document.querySelectorAll(".mood-btn").forEach(btn => {
+        btn.className = "mood-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 text-left transition flex items-center gap-3";
+      });
+      if (btnEl) {
+        btnEl.className = "mood-btn p-4 rounded-2xl border-2 border-emerald-500 bg-gradient-to-r from-emerald-50 to-sky-50 text-left transition flex items-center gap-3 shadow-xs";
+      }
+      showToast(`Pemahaman dipilih: ${moodLabel}`, "🌿");
+    }
+
+    function updateRecapSummary() {
+      document.getElementById("recapNama").textContent = studentData.nama || "-";
+      document.getElementById("recapKelas").textContent = studentData.kelas || "-";
+      document.getElementById("recapSkor").textContent =
+        studentData.skor !== null ? `${studentData.skor} (${studentData.benar}/${questions.length} Benar)` : "Belum dikerjakan";
+      document.getElementById("recapApersepsi").textContent =
+        studentData.apersepsi ? "Sudah diisi ✓" : "Belum diisi";
+    }
+
+    async function submitAllToGoogleSheets() {
+      const btn = document.getElementById("sendSheetsBtn");
+      const feedback = document.getElementById("sheetsSubmitFeedback");
+      studentData.refleksi = document.getElementById("refleksiText").value.trim();
+
+      if (!studentData.nama || !studentData.kelas) {
+        showToast("Nama dan Kelas belum diisi!", "⚠️");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳ Mengirim Data ke Google Sheets...</span>`;
+      feedback.textContent = "Menghubungkan ke Spreadsheet Tutor Tunas Prasetyo...";
+      feedback.className = "mt-3 text-xs sm:text-sm font-semibold text-center text-blue-600";
+
+      const payload = {
+        waktu: new Date().toLocaleString("id-ID"),
+        tutor: "Tunas Prasetyo",
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        apersepsi: studentData.apersepsi || "-",
+        skor: studentData.skor !== null ? studentData.skor : 0,
+        benar: `${studentData.benar}/${questions.length}`,
+        pemahaman: studentData.mood || "-",
+        refleksi: studentData.refleksi || "-"
+      };
+
+      try {
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        feedback.textContent = "✅ Berhasil! Seluruh hasil belajar, skor evaluasi, dan refleksimu telah dikirim ke Google Sheets.";
+        feedback.className = "mt-3 text-xs sm:text-sm font-bold text-center text-emerald-700";
+        showToast("Data berhasil terkirim ke Google Sheets!", "🎉");
+      } catch (err) {
+        feedback.textContent = "⚠️ Gagal mengirim data. Periksa koneksi internetmu lalu coba klik kirim kembali.";
+        feedback.className = "mt-3 text-xs sm:text-sm font-bold text-center text-rose-600";
+        showToast("Gagal terhubung ke Google Sheets.", "⚠️");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>📤 Kirim Semua Hasil ke Google Sheets</span>`;
+      }
+    }
+
+    function prepareAndPrintPDF() {
+      studentData.refleksi = document.getElementById("refleksiText").value.trim();
+      document.getElementById("printStudentLine").innerHTML = `<strong>Siswa:</strong> ${studentData.nama || "-"} | <strong>Kelas:</strong> ${studentData.kelas || "-"}`;
+      document.getElementById("printScoreLine").innerHTML = `<strong>Skor Evaluasi:</strong> ${studentData.skor !== null ? studentData.skor : "-"} (${studentData.benar}/${questions.length} Benar)`;
+      document.getElementById("printApersepsiLine").innerHTML = `<strong>Jawaban Apersepsi:</strong> ${studentData.apersepsi || "-"}`;
+      document.getElementById("printRefleksiLine").innerHTML = `<strong>Refleksi (${studentData.mood || "-"}):</strong> ${studentData.refleksi || "-"}`;
+
+      const list = document.getElementById("printReviewList");
+      list.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      questions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const userStr = ans !== null ? `${labels[ans]}. ${q.options[ans]}` : "Tidak dijawab";
+        const keyStr = `${labels[q.answer]}. ${q.options[q.answer]}`;
+        const item = document.createElement("div");
+        item.className = "p-2 border border-slate-200 rounded";
+        item.innerHTML = `<strong>${q.q}</strong><br>Jawaban: ${userStr} | Kunci: ${keyStr}<br><em>Pembahasan: ${q.explanation}</em>`;
+        list.appendChild(item);
+      });
+
+      window.print();
+    }
+
+    // Inisialisasi animasi latar belakang matematika saat halaman selesai dimuat
+    window.addEventListener("load", () => {
+      initMathBackgroundAnimation();
+    });
+  </script>
+</body>
+</html>
